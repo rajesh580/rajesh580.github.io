@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/static/css/main.e471ba25.css",
-    "main.js": "/static/js/main.ea340b56.js",
+    "main.css": "/static/css/main.adf51bfd.css",
+    "main.js": "/static/js/main.81bbcd52.js",
     "static/media/Raj_Resume.pdf": "/static/media/Raj_Resume.91e1c7964c8a1c07b97d.pdf",
     "index.html": "/index.html",
-    "main.e471ba25.css.map": "/static/css/main.e471ba25.css.map",
-    "main.ea340b56.js.map": "/static/js/main.ea340b56.js.map"
+    "main.adf51bfd.css.map": "/static/css/main.adf51bfd.css.map",
+    "main.81bbcd52.js.map": "/static/js/main.81bbcd52.js.map"
   },
   "entrypoints": [
-    "static/css/main.e471ba25.css",
-    "static/js/main.ea340b56.js"
+    "static/css/main.adf51bfd.css",
+    "static/js/main.81bbcd52.js"
   ]
 }
