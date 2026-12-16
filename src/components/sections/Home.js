@@ -79,56 +79,78 @@ function Home() {
 
           {/* Metrics Row */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-8 max-w-xl mx-auto lg:mx-0">
-            <div className="bg-surface/75 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
+            <div className="bg-surface/85 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
               <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
                 Experience
               </div>
               <div className="text-xl sm:text-2xl font-display font-bold tabular-nums text-text">
                 2+ yrs
               </div>
+              <div className="text-[11px] text-text-muted mt-0.5 hidden sm:block">Prod &amp; Internships</div>
             </div>
-            <div className="bg-surface/75 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
+            <div className="bg-surface/85 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
               <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
-                Projects
+                Shipped
               </div>
               <div className="text-xl sm:text-2xl font-display font-bold tabular-nums text-text">
                 {projects.length}
               </div>
+              <div className="text-[11px] text-text-muted mt-0.5 hidden sm:block">Web &amp; AI Projects</div>
             </div>
-            <div className="bg-surface/75 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
+            <div className="bg-surface/85 border border-primary/20 p-3.5 sm:p-4 rounded-lg text-left">
               <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
-                Focus
+                Current Role
               </div>
               <div className="text-sm sm:text-base font-display font-bold text-text leading-tight pt-1">
-                Web &amp; AI
+                Zetacoding
               </div>
+              <div className="text-[11px] text-text-muted mt-0.5 hidden sm:block">Full Stack Dev</div>
             </div>
           </div>
         </motion.div>
 
         {/* Right Portrait Image Column (5 cols) */}
         <motion.div variants={fadeUp} className="lg:col-span-5 flex justify-center">
-          <div className="relative group">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-2 rounded-full border border-primary/25 transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+          <div className="relative group w-full max-w-[300px] sm:max-w-[340px]">
+            <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-surface shadow-lg p-2">
+              <div className="relative overflow-hidden rounded-xl aspect-[4/5] bg-background">
+                {imgLoading && (
+                  <div className="absolute inset-0 bg-surface shimmer" />
+                )}
 
-            {imgLoading && (
-              <div className="rounded-full bg-surface w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto border-4 border-background shimmer" />
-            )}
+                <img
+                  src={`${process.env.PUBLIC_URL}/images/profile.jpg`}
+                  alt="Rajesh Rajoli"
+                  loading="eager"
+                  decoding="async"
+                  onLoad={() => setImgLoading(false)}
+                  onError={() => setImgLoading(false)}
+                  className={`h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${
+                    imgLoading ? 'opacity-0' : 'opacity-100'
+                  }`}
+                />
 
-            <img
-              src={`${process.env.PUBLIC_URL}/images/profile.jpg`}
-              alt="Rajesh Rajoli"
-              loading="eager"
-              decoding="async"
-              onLoad={() => setImgLoading(false)}
-              onError={() => setImgLoading(false)}
-              className={`relative rounded-full shadow-glow-lg w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover object-top mx-auto border-4 border-background transition-transform duration-300 group-hover:scale-[1.015] ${
-                imgLoading ? 'hidden' : 'block'
-              }`}
-            />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/90 via-background/35 to-transparent"
+                />
+
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-lg border border-primary/25 bg-background/90 px-3 py-2">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold">
+                      Available
+                    </div>
+                    <div className="text-xs font-semibold text-text">
+                      Full Stack &amp; ML
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2 py-1 font-mono text-[10px] font-semibold text-emerald-400 border border-emerald-500/30">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Active
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </motion.div>

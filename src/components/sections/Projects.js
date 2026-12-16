@@ -85,9 +85,15 @@ function Projects() {
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        <span className="absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full bg-primary text-white uppercase tracking-wider shadow-lg">
+        <span className="absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-md bg-primary text-white uppercase tracking-wider shadow-lg">
           Latest Project
         </span>
+        {project.liveDemo && project.liveDemo !== '#' && (
+          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-background/90 text-emerald-400 border border-emerald-500/35">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            LIVE PROD
+          </span>
+        )}
       </div>
 
       {/* Content Side (5 columns on desktop) */}
@@ -182,9 +188,15 @@ function Projects() {
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        <span className="absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded-full bg-primary text-white uppercase tracking-wide">
+        <span className="absolute top-3 left-3 text-[11px] font-mono font-bold px-2.5 py-1 rounded-md bg-primary text-white uppercase tracking-wide">
           {project.featured ? 'Featured' : 'Project'}
         </span>
+        {project.liveDemo && project.liveDemo !== '#' && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold px-2 py-1 rounded-md bg-background/90 text-emerald-400 border border-emerald-500/35">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            LIVE
+          </span>
+        )}
       </div>
 
       <div className="p-5 flex flex-col flex-grow">
