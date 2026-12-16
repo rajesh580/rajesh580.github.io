@@ -34,11 +34,7 @@ function App() {
 
   const preloadAssets = useMemo(() => {
     const base = process.env.PUBLIC_URL || '';
-    return [
-      `${base}/images/profile-cutout.png`,
-      `${base}/images/profile-depth.png`,
-      `${base}/images/profile.jpg`,
-    ];
+    return [`${base}/images/profile.jpg`];
   }, []);
 
   useEffect(() => {

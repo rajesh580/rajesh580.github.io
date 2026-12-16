@@ -62,7 +62,7 @@ const ThemeSwitcher = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="absolute right-0 top-12 w-44 rounded-lg border border-primary/20 bg-surface/95 p-1.5 shadow-xl backdrop-blur-xl"
+            className="absolute right-0 top-12 w-44 rounded-lg border border-primary/20 bg-surface p-1.5 shadow-xl"
           >
             {themes.map((themeName) => (
               <button
@@ -139,7 +139,7 @@ function Header() {
   }, []);
 
   return (
-    <header className="bg-surface/85 text-text py-3.5 sticky top-0 z-50 backdrop-blur-xl border-b border-primary/15 shadow-sm">
+    <header className="bg-surface/95 text-text py-3.5 sticky top-0 z-50 border-b border-primary/15 shadow-sm">
       <motion.div
         className="absolute left-0 top-0 h-[2px] w-full origin-left bg-primary shadow-glow-lg"
         style={{ scaleX: scrollYProgress }}
@@ -219,7 +219,7 @@ function Header() {
             initial={{ opacity: 0, y: -12, height: 0 }}
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             exit={{ opacity: 0, y: -12, height: 0 }}
-            className="lg:hidden bg-surface/95 backdrop-blur-xl border-b border-primary/15 absolute w-full left-0 top-full shadow-xl overflow-hidden"
+            className="lg:hidden bg-surface border-b border-primary/15 absolute w-full left-0 top-full shadow-xl overflow-hidden"
           >
             <ul className="flex flex-col py-3 px-4 space-y-1">
               {links.map((link) => {

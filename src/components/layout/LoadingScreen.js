@@ -20,7 +20,7 @@ function LoadingScreen({ progress }) {
           transition={{ duration: 0.28, ease: 'easeOut' }}
           className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-primary"
         >
-          Initializing 3D Portfolio
+          Loading Portfolio
         </motion.p>
 
         <motion.h1
