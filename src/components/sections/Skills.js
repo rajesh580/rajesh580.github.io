@@ -15,35 +15,42 @@ import SectionMotionObjects from '../layout/SectionMotionObjects';
 
 // FIX: Define skills with react-icons components matching resume
 const skills = [
-  { name: 'React.js', color: 'text-blue-400', icon: FaReact },
-  { name: 'JavaScript', color: 'text-yellow-500', icon: FaJsSquare },
-  { name: 'Node.js', color: 'text-green-500', icon: FaNodeJs },
-  { name: 'Express.js', color: 'text-gray-300', icon: SiExpress },
+  { name: 'React.js', color: 'text-sky-400', icon: FaReact },
+  { name: 'JavaScript', color: 'text-amber-400', icon: FaJsSquare },
+  { name: 'Node.js', color: 'text-emerald-500', icon: FaNodeJs },
+  { name: 'Express.js', color: 'text-text', icon: SiExpress },
   { name: 'Python', color: 'text-blue-500', icon: FaPython },
   { name: 'FastAPI', color: 'text-teal-500', icon: SiFastapi },
-  { name: 'Flask', color: 'text-gray-400', icon: SiFlask },
+  { name: 'Flask', color: 'text-text-muted', icon: SiFlask },
   { name: 'Scikit-learn / ML', color: 'text-orange-500', icon: SiScikitlearn },
   { name: 'MySQL', color: 'text-blue-600', icon: SiMysql },
   { name: 'MongoDB', color: 'text-green-600', icon: SiMongodb },
   { name: 'Tailwind CSS', color: 'text-cyan-400', icon: SiTailwindcss },
-  { name: 'Git & GitHub', color: 'text-red-500', icon: FaGitAlt },
+  { name: 'Git & GitHub', color: 'text-rose-500', icon: FaGitAlt },
 ];
 
 function Skills() {
   const { theme } = useTheme(); // Get theme
 
   return (
-    // Use theme-aware colors: bg-background
-    <section id="skills" className="relative overflow-hidden py-16 md:py-28 bg-background/35">
+    <section id="skills" className="relative overflow-hidden py-16 md:py-28 bg-background/40">
       <SectionMotionObjects variant="skills" />
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-20">
-        {/* Use theme-aware colors: text-text */}
+      <div className="relative z-10 container mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="text-center font-mono text-xs font-semibold uppercase tracking-[0.28em] text-primary mb-3"
+        >
+          Tech Stack
+        </motion.p>
         <motion.h2
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className={`text-3xl sm:text-4xl font-display font-bold text-center text-text mb-4 sm:mb-6 ${theme === 'neon' ? 'text-glow' : ''}`}
+          className={`text-3xl sm:text-4xl font-display font-bold tracking-tight text-center text-text mb-4 sm:mb-6 ${theme === 'neon' ? 'text-glow' : ''}`}
         >
           My Skills
         </motion.h2>
@@ -52,16 +59,16 @@ function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="text-center text-sm sm:text-base text-text-muted max-w-2xl mx-auto mb-8"
+          className="text-center text-sm sm:text-base text-text-muted max-w-2xl mx-auto mb-10"
         >
-          I work with a wide range of technologies, from frontend frameworks to backend services and cloud workflows.
+          Core languages, frameworks, and ML tools used across production web systems and data-driven applications.
         </motion.p>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 md:gap-8"
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"
         >
           {skills.map((skill, index) => (
             <motion.div
@@ -72,16 +79,13 @@ function Skills() {
                 transition: { duration: 0.16 },
               }}
               whileTap={{ scale: 0.98 }}
-              // Use theme-aware colors: bg-surface
-              className="group bg-surface rounded-lg shadow-lg p-4 sm:p-6 text-center hover:shadow-xl transition-all"
+              className="group bg-surface/90 border border-primary/15 hover:border-primary/45 rounded-xl shadow-sm p-5 text-center transition-all"
             >
-              {/* FIX: Render the icon as a component */}
               <skill.icon
-                className={`${skill.color} text-4xl sm:text-5xl md:text-6xl mx-auto transition-transform duration-200 group-hover:-translate-y-1`}
+                className={`${skill.color} text-4xl sm:text-5xl mx-auto transition-transform duration-200 group-hover:-translate-y-1`}
                 aria-hidden="true"
               />
-              {/* Use theme-aware colors: text-text */}
-              <p className="text-sm sm:text-base md:text-lg text-text mt-2 sm:mt-4 font-semibold">
+              <p className="text-sm text-text mt-3 font-semibold">
                 {skill.name}
               </p>
             </motion.div>

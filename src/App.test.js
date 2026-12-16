@@ -1,8 +1,13 @@
 import { render, screen } from '@testing-library/react';
+import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 
-test('renders welcome text', () => {
-  render(<App />);
-  const heading = screen.getByText(/Welcome to My Portfolio/i);
-  expect(heading).toBeInTheDocument();
+test('renders Rajesh Rajoli portfolio heading', () => {
+  render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  );
+  const headings = screen.getAllByText(/Rajesh Rajoli/i);
+  expect(headings.length).toBeGreaterThan(0);
 });

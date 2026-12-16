@@ -23,18 +23,18 @@ html {
 }
 
 .light {
-  /* Light Theme (Default) */
-  --color-primary: 217 91% 60%; /* HSL for Blue-500 */
-  --color-primary-accent: 221 83% 53%; /* HSL for Blue-600 */
+  /* Light Theme */
+  --color-primary: 221 83% 50%; /* Accessible Royal Cobalt */
+  --color-primary-accent: 224 76% 43%; /* Deeper Cobalt */
   
-  --color-text: 228 8% 17%;    /* HSL for Neutral-900 (Dark Gray) */
-  --color-text-muted: 228 8% 40%;   /* HSL for Neutral-700 (Medium Gray) */
+  --color-text: 222 47% 11%;    /* Crisp Ink */
+  --color-text-muted: 215 16% 36%;   /* High-contrast Slate */
   
-  --color-background: 0 0% 100%;       /* HSL for White */
-  --color-surface: 240 5% 96%;    /* HSL for Neutral-50 (Light Gray) */
+  --color-background: 210 20% 99%;   /* Warm Paper White */
+  --color-surface: 214 20% 94%;    /* Subtle Elevated Surface */
   
-  --shadow-color: 228 8% 70%; 
-  --glow-opacity: 0; /* No glow on light theme */
+  --shadow-color: 221 30% 65%; 
+  --glow-opacity: 0.12;
 }
 
 
@@ -88,9 +88,16 @@ html {
 body {
   background-color: hsl(var(--color-background));
   color: hsl(var(--color-text));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition-property: color, background-color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 300ms;
+}
+
+*:focus-visible {
+  outline: 2px solid hsl(var(--color-primary));
+  outline-offset: 2px;
 }
 
 /* 4. Define Custom Utility Classes */

@@ -87,11 +87,11 @@ function Certificates() {
           className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary mb-3">
-              Certifications
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-primary mb-3">
+              Certifications • {certificates.length} Credentials
             </p>
-            <h2 className={`text-3xl sm:text-4xl font-display font-bold text-text ${theme === 'neon' ? 'text-glow' : ''}`}>
-              Licenses & Certificates
+            <h2 className={`text-3xl sm:text-4xl font-display font-bold tracking-tight text-text ${theme === 'neon' ? 'text-glow' : ''}`}>
+              Licenses &amp; Certificates
             </h2>
           </div>
 
@@ -150,7 +150,7 @@ function Certificates() {
                   <motion.img
                     src={getCertificateImage(cert)}
                     alt={`${cert.title} Certificate`}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     initial={{ scale: 1.04, opacity: 0.82 }}
                     whileInView={{ scale: 1, opacity: 1 }}

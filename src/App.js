@@ -12,14 +12,6 @@ import Experience from './components/sections/Experience';
 import Projects from './components/sections/Projects';
 import Certificates from './components/sections/Certificates';
 import ScrollBackground from './components/layout/ScrollBackground';
-import certificates from './data/certificates.json';
-import projects from './data/projects.json';
-
-const resolvePublicImage = (imageUrl) => {
-  if (!imageUrl || /^https?:\/\//i.test(imageUrl)) return null;
-  const publicPath = imageUrl.replace(/^\/+/, '');
-  return `${process.env.PUBLIC_URL}/${publicPath}`;
-};
 
 const preloadImage = (src) =>
   new Promise((resolve) => {
@@ -41,25 +33,18 @@ function App() {
   const [loadingProgress, setLoadingProgress] = useState(0);
 
   const preloadAssets = useMemo(() => {
-    const localProjectImages = projects
-      .map((project) => resolvePublicImage(project.imageUrl))
-      .filter(Boolean);
-
-    const localCertificateImages = certificates
-      .map((cert) => resolvePublicImage(cert.imageUrl))
-      .filter(Boolean);
-
-    return Array.from(new Set([
-      `${process.env.PUBLIC_URL}/images/profile.jpg`,
-      ...localProjectImages,
-      ...localCertificateImages,
-    ]));
+    const base = process.env.PUBLIC_URL || '';
+    return [
+      `${base}/images/profile-cutout.png`,
+      `${base}/images/profile-depth.png`,
+      `${base}/images/profile.jpg`,
+    ];
   }, []);
 
   useEffect(() => {
     let isMounted = true;
     let loadedCount = 0;
-    const minimumLoadTime = new Promise((resolve) => setTimeout(resolve, 1800));
+    const minimumLoadTime = new Promise((resolve) => setTimeout(resolve, 450));
 
     const imageLoads = preloadAssets.map((src) =>
       preloadImage(src).then(() => {

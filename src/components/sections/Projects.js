@@ -7,9 +7,27 @@ import { useTheme } from '../../context/ThemeContext';
 import { fadeUp, scaleIn, staggerContainer, viewportOnce } from '../../utils/animations';
 import SectionMotionObjects from '../layout/SectionMotionObjects';
 
+const PROJECT_FILTERS = ['All', 'Full Stack', 'AI & ML', 'Frontend'];
+
+function matchesProjectFilter(project, filter) {
+  if (filter === 'All') return true;
+  const hay = [...(project.tags || []), ...(project.tech || [])].map((t) => t.toLowerCase());
+  if (filter === 'Full Stack') {
+    return hay.some((t) => ['node.js', 'express.js', 'flask', 'mysql', 'php', 'rest apis'].includes(t));
+  }
+  if (filter === 'AI & ML') {
+    return hay.some((t) => ['machine learning', 'computer vision', 'scikit-learn', 'opencv', 'ai', 'image processing'].includes(t));
+  }
+  if (filter === 'Frontend') {
+    return hay.some((t) => ['react', 'tailwind', 'tailwind css', 'javascript'].includes(t));
+  }
+  return true;
+}
+
 function Projects() {
   const { theme } = useTheme();
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('All');
 
   const sortedProjects = useMemo(() => {
     return [...projects].sort(
@@ -17,8 +35,13 @@ function Projects() {
     );
   }, []);
 
-  const latestProject = sortedProjects[0];
-  const otherProjects = sortedProjects.slice(1);
+  const filteredProjects = useMemo(
+    () => sortedProjects.filter((p) => matchesProjectFilter(p, activeFilter)),
+    [sortedProjects, activeFilter]
+  );
+
+  const latestProject = activeFilter === 'All' ? filteredProjects[0] : null;
+  const gridProjects = activeFilter === 'All' ? filteredProjects.slice(1) : filteredProjects;
 
   const defaultProjectImage = 'https://placehold.co/800x450/111827/9CA3AF?text=Project+Preview';
 
@@ -154,7 +177,7 @@ function Projects() {
             e.target.onerror = null;
             e.target.src = defaultProjectImage;
           }}
-          loading="eager"
+          loading="lazy"
         />
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -226,18 +249,54 @@ function Projects() {
   return (
     <section id="projects" className="relative overflow-hidden bg-surface/45 py-16 md:py-28">
       <SectionMotionObjects variant="projects" />
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-20">
+      <div className="relative z-10 container mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="text-center font-mono text-xs font-semibold uppercase tracking-[0.28em] text-primary mb-3"
+        >
+          Selected Work • {filteredProjects.length} Projects
+        </motion.p>
         <motion.h2
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className={`text-3xl sm:text-4xl font-display font-bold text-center text-text mb-8 sm:mb-16 ${
+          className={`text-3xl sm:text-4xl font-display font-bold tracking-tight text-center text-text mb-6 sm:mb-8 ${
             theme === 'neon' ? 'text-glow' : ''
           }`}
         >
           My Projects
         </motion.h2>
+
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap items-center justify-center gap-2 mb-10 sm:mb-12"
+        >
+          {PROJECT_FILTERS.map((filter) => {
+            const active = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveFilter(filter)}
+                className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all border ${
+                  active
+                    ? 'bg-primary text-white border-primary shadow-sm'
+                    : 'bg-background/80 text-text-muted border-primary/15 hover:text-text hover:border-primary/40'
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
 
         {latestProject && (
           <motion.div
@@ -249,7 +308,7 @@ function Projects() {
           >
             <motion.h3
               variants={fadeUp}
-              className="text-2xl font-display font-bold text-primary mb-4"
+              className="text-xl font-display font-bold text-primary mb-4"
             >
               Latest Project
             </motion.h3>
@@ -257,15 +316,9 @@ function Projects() {
           </motion.div>
         )}
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10"
-        >
-          {otherProjects.map((project) => renderProjectCard(project))}
-        </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {gridProjects.map((project) => renderProjectCard(project))}
+        </div>
       </div>
 
       <ProjectModal

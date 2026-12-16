@@ -49,7 +49,7 @@ function Experience() {
         viewport={viewportOnce}
         whileHover={shouldReduceMotion ? {} : { y: -6, scale: 1.01 }}
         transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-        className="w-full h-full flex flex-col justify-between bg-background/95 backdrop-blur-md border border-primary/25 hover:border-primary/60 rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-glow-xl transition-all duration-300 relative group overflow-hidden"
+        className="w-full h-full flex flex-col justify-between bg-background/95 backdrop-blur-md border border-primary/25 hover:border-primary/60 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-glow-lg transition-all duration-300 relative group overflow-hidden"
       >
         {/* Subtle Ambient Hover Glow */}
         <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/10 to-primary-accent/0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl" />
@@ -631,7 +631,7 @@ function Experience() {
                 className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-10 rounded-full bg-gradient-to-b from-primary via-amber-500 to-transparent blur-[3px] pointer-events-none"
               />
 
-              <div className="w-20 h-20 rounded-3xl bg-surface border-2 border-primary shadow-glow-xl flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary-accent transition-all duration-300">
+              <div className="w-20 h-20 rounded-2xl bg-surface border-2 border-primary shadow-glow-lg flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-primary-accent transition-all duration-300">
                 <FaRocket className="text-3xl animate-pulse" />
               </div>
             </motion.div>
@@ -654,7 +654,7 @@ function Experience() {
                 onClick={handleResumeDownload}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-xs font-bold shadow-glow hover:bg-primary-hover transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-white text-xs font-bold shadow-glow-lg hover:bg-primary-accent transition-all cursor-pointer"
               >
                 <FaDownload className="text-xs" /> Download Full Resume
               </motion.a>
@@ -662,7 +662,7 @@ function Experience() {
                 href="#contact"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface text-text hover:text-primary text-xs font-bold border border-surface hover:border-primary/40 transition-all shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-surface text-text hover:text-primary text-xs font-bold border border-primary/20 hover:border-primary/50 transition-all shadow-sm"
               >
                 Let's Connect <FaArrowRight className="text-xs" />
               </motion.a>

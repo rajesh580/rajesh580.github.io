@@ -16,6 +16,7 @@ module.exports = {
       fontFamily: {
         'sans': ['Inter', 'sans-serif'],
         'display': ['Poppins', 'sans-serif'],
+        'mono': ['JetBrains Mono', 'monospace'],
       },
 
       // 3. THIS IS THE CRITICAL FIX:
