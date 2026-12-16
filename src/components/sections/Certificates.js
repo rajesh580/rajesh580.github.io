@@ -73,7 +73,7 @@ function Certificates() {
           style={{ scaleX: scrollYProgress }}
           className="absolute left-0 top-0 h-[2px] w-full origin-left bg-primary"
         />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-20">
+        <div className="container mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-20">
         <motion.div
           variants={fadeUp}
           initial="hidden"

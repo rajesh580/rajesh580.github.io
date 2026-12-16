@@ -8,7 +8,7 @@ const ThemeContext = createContext();
 
 // 2. Create the provider component
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('synthwave'); // Default theme
+  const [theme, setTheme] = useState('dark'); // Default theme
 
   // 3. Effect to apply the theme to the <html> element
   useEffect(() => {

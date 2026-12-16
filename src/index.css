@@ -4,10 +4,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 /* 2. Define CSS Variables for ALL your themes */
-:root, .neon {
+.neon {
   /* Neon Theme */
   --color-primary: 317 100% 50%; /* HSL for Neon Pink/Magenta */
   --color-primary-accent: 317 100% 45%; /* HSL for Darker Pink */
@@ -38,7 +39,7 @@ html {
 }
 
 
-.dark {
+:root, .dark {
   /* NEW: Professional Dark Theme */
   --color-primary: 217 91% 60%; /* HSL for Blue-500 */
   --color-primary-accent: 221 83% 53%; /* HSL for Blue-600 */
