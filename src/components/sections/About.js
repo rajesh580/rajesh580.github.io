@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCode, FaGraduationCap, FaLightbulb, FaDownload } from 'react-icons/fa';
+import { FaCode, FaGraduationCap, FaLightbulb, FaDownload, FaBriefcase, FaArrowRight } from 'react-icons/fa';
 import { useTheme } from '../../context/ThemeContext';
 import { fadeUp, scaleIn, staggerContainer, viewportOnce } from '../../utils/animations';
 import { handleResumeDownload, RESUME_URL, RESUME_FILENAME } from '../../utils/downloadResume';
@@ -53,6 +53,36 @@ function About() {
               >
                 <FaDownload className="text-xs" /> Download Resume
               </motion.a>
+            </motion.div>
+
+            {/* Current Position Highlight Card */}
+            <motion.div
+              variants={scaleIn}
+              className="rounded-xl bg-background/95 p-5 md:p-6 border border-primary/25 shadow-sm mb-6 text-left"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  <FaBriefcase className="text-xs" />
+                  <span>Current Position</span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400 border border-emerald-500/30">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Jul 2026 – Present
+                </span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-display font-bold text-text">
+                Full Stack Developer — <span className="text-primary">Zetacoding Innovative Solutions</span>
+              </h3>
+              <p className="text-sm text-text-muted mt-1.5 leading-relaxed">
+                Developing and deploying production full-stack web applications with React.js, Node.js, Python, and Flask, and integrating machine learning solutions with REST APIs.
+              </p>
+              <a
+                href="#experience"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+              >
+                <span>View full experience timeline</span>
+                <FaArrowRight className="text-[10px]" />
+              </a>
             </motion.div>
 
             <motion.div

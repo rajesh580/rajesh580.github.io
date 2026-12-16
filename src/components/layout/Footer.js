@@ -90,8 +90,11 @@ function Footer() {
             >
               Let&apos;s Build Something Together
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed mb-6">
-              Open to full-stack engineering roles, applied machine learning projects, and consulting collaborations.
+            <p className="text-sm sm:text-base leading-relaxed mb-4">
+              Currently working as a <strong className="text-text font-semibold">Full Stack Developer</strong> at <strong className="text-primary font-semibold">Zetacoding Innovative Solutions</strong> (Jul 2026 – Present).
+            </p>
+            <p className="text-sm leading-relaxed mb-6">
+              Open to impactful software engineering, full-stack, and applied AI collaborations.
             </p>
 
             {/* Direct Email & Copy */}

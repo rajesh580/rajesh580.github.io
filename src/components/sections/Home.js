@@ -25,7 +25,7 @@ function Home() {
         <motion.div variants={fadeUp} className="lg:col-span-7 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-primary mb-5">
             <span className="h-2 w-2 rounded-full bg-primary" />
-            Full Stack Developer &amp; ML Engineer
+            Full Stack Developer • Zetacoding Innovative Solutions
           </div>
 
           <h1
@@ -37,11 +37,11 @@ function Home() {
           </h1>
 
           <p className="text-lg sm:text-xl font-display font-semibold text-primary mb-4">
-            Engineering scalable web systems &amp; applied AI products.
+            Full Stack Developer at Zetacoding Innovative Solutions
           </p>
 
           <p className="text-base sm:text-lg text-text-muted leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-            I design and ship full-stack applications with React, Node.js, and Python—combining clean backend architectures with production machine learning pipelines. Welcome to my personal portfolio.
+            Building and deploying production full-stack web applications with React.js, Node.js, Python, and Flask—integrating REST APIs and machine learning workflows into scalable products.
           </p>
 
           {/* Action Buttons */}
@@ -102,9 +102,9 @@ function Home() {
                 Current Role
               </div>
               <div className="text-sm sm:text-base font-display font-bold text-text leading-tight pt-1">
-                Zetacoding
+                Full Stack Dev
               </div>
-              <div className="text-[11px] text-text-muted mt-0.5 hidden sm:block">Full Stack Dev</div>
+              <div className="text-[11px] text-text-muted mt-0.5 truncate">Zetacoding • Jul 2026–Present</div>
             </div>
           </div>
         </motion.div>
@@ -135,18 +135,18 @@ function Home() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/90 via-background/35 to-transparent"
                 />
 
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-lg border border-primary/25 bg-background/90 px-3 py-2">
-                  <div>
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-lg border border-primary/25 bg-background/95 px-3 py-2.5">
+                  <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold">
-                      Available
+                      Full Stack Developer
                     </div>
-                    <div className="text-xs font-semibold text-text">
-                      Full Stack &amp; ML
+                    <div className="text-xs font-semibold text-text truncate">
+                      Zetacoding Innovative Solutions
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2 py-1 font-mono text-[10px] font-semibold text-emerald-400 border border-emerald-500/30">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2 py-1 font-mono text-[10px] font-semibold text-emerald-400 border border-emerald-500/30 flex-shrink-0">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Active
+                    Present
                   </span>
                 </div>
               </div>
